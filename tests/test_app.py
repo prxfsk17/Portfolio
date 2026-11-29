@@ -42,3 +42,8 @@ def test_morse_encode():
 
 def test_morse_decode():
     assert MorseConverter("decipher").operate("... --- ...").strip() == "SOS"
+
+def test_health(client):
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}

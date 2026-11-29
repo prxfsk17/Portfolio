@@ -95,6 +95,11 @@ The Selenium-based Onliner demo is disabled in the hosted version (it needs a lo
 - The Onliner parser depends on the current markup of the target site (XPath selectors) and may break when the site changes.
 - The F1 cache is in memory and is not shared between processes.
 
+## DevOps
+
+- `Jenkinsfile` and `ci/jenkins/`: Jenkins pipeline (lint, tests, image build, smoke test, publish to a local registry), run in Docker as a local lab.
+- `scripts/`: Bash scripts for deploy with rollback, health check, database backup and log analysis; see `scripts/README.md`. Tested locally with fake `docker` commands, not yet in production.
+
 ## Roadmap
 
 - [x] Dockerfile and docker-compose

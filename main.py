@@ -264,6 +264,10 @@ def automation():
                            error=error,
                            query=query)
 
+@app.route("/health")
+def health():
+    return {"status": "ok"}
+
 app.register_blueprint(api_bp, url_prefix='/demo/api-website')
 
 if __name__ == "__main__":

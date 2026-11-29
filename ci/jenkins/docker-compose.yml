@@ -1,0 +1,24 @@
+services:
+  jenkins:
+    build: .
+    user: root
+    ports:
+      - "8081:8080"      # 8081 on purpose: 8080 is used by the kind cluster (see k8s/)
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+  # Local image registry that the pipeline publishes to (localhost:5000)
+  registry:
+    image: registry:2
+    ports:
+      - "5000:5000"
+    volumes:
+      - registry_data:/var/lib/registry
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
+  registry_data:
